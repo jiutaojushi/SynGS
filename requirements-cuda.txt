@@ -1,0 +1,5 @@
+# Install after activating the environment from environment.yml.
+# Run pip with --no-build-isolation from the SynGS root so the builds use its PyTorch.
+./submodules/diff-gaussian-rasterization_fastgs
+./submodules/simple-knn
+./submodules/fused-ssim

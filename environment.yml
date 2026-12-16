@@ -1,0 +1,36 @@
+# Linux / NVIDIA. Run from the SynGS repository root.
+#   conda env create -f environment.yml
+#   conda activate syngs
+#   export CUDA_HOME=/usr/local/cuda-11.8
+#   export PATH="$CUDA_HOME/bin:$PATH"
+#   python -m pip install --no-build-isolation -r requirements-cuda.txt
+# CUDA_HOME must point to a CUDA 11.8 toolkit with nvcc; a supported GCC/G++ is
+# also needed. pytorch-cuda provides the runtime but not the compiler.
+# A system COLMAP executable is needed only to undistort raw WAT scenes.
+# The default change cue needs the DINOv2 repo and ViT-L/14 checkpoint. Point
+# SYNGS_DINOV2_REPO and SYNGS_DINOV2_WEIGHTS to local copies if uncached.
+# LPIPS evaluation also needs the VGG16 backbone and LPIPS weights in the
+# Torch Hub cache or a network connection on first use.
+name: syngs
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip=25.3
+  - setuptools=80.9.0
+  - wheel=0.45.1
+  - ninja
+  - pytorch::pytorch=2.5.0=py3.10_cuda11.8_*
+  - pytorch::torchvision=0.20.0=py310_cu118
+  - pytorch::pytorch-cuda=11.8
+  # Newer MKL releases can cause an iJIT_NotifyEvent import error.
+  - mkl<2024.1
+  - numpy=2.2.6
+  - pillow=9.4.0
+  - tqdm=4.67.1
+  - pip:
+      - opencv-python-headless==4.10.0.84
+      - plyfile==1.1.3
